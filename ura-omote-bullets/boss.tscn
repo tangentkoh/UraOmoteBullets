@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dwd4m14hs40mv"]
+
+[ext_resource type="Texture2D" uid="uid://cxuctimfkdo6g" path="res://arts/F_pu.PNG" id="1_0bnu1"]
+[ext_resource type="Script" uid="uid://clgw55isei7cp" path="res://boss.gd" id="1_6xxrv"]
+[ext_resource type="PackedScene" uid="uid://32smgypq26cq" path="res://enemy_bullet.tscn" id="2_skx2t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6xxrv"]
+
+[node name="Boss" type="Area2D" unique_id=375800117]
+script = ExtResource("1_6xxrv")
+enemy_bullet_scene = ExtResource("2_skx2t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=467629677]
+scale = Vector2(2, 2)
+texture = ExtResource("1_0bnu1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355479246]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_6xxrv")
+
+[node name="ShotTimer" type="Timer" parent="." unique_id=444114131]

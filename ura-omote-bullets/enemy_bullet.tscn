@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://32smgypq26cq"]
+
+[ext_resource type="Texture2D" uid="uid://c87vgig8l2lbe" path="res://arts/blue.png" id="1_1xapl"]
+[ext_resource type="Script" uid="uid://co24k6nxqrpc5" path="res://enemy_bullet.gd" id="1_gl7bs"]
+[ext_resource type="Texture2D" uid="uid://bd4mpubyl7hn0" path="res://arts/red.png" id="3_mgp66"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gl7bs"]
+
+[node name="EnemyBullet" type="Area2D" unique_id=1619705251 groups=["enemy_bullet"]]
+script = ExtResource("1_gl7bs")
+blue_texture = ExtResource("1_1xapl")
+red_texture = ExtResource("3_mgp66")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=754634659]
+texture = ExtResource("1_1xapl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=501500458]
+shape = SubResource("CircleShape2D_gl7bs")

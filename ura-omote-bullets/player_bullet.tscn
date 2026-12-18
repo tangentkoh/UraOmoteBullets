@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dcgyeh3f8psxe"]
+
+[ext_resource type="Script" uid="uid://c2jxp5a1a6tm1" path="res://player_bullet.gd" id="1_7fvwe"]
+[ext_resource type="Texture2D" uid="uid://c13nh3d1ewl85" path="res://arts/bullet.png" id="2_bhijv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7fvwe"]
+
+[node name="PlayerBullet" type="Area2D" unique_id=1148948264 groups=["player_bullet"]]
+script = ExtResource("1_7fvwe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1700750811]
+modulate = Color(1, 1, 1, 0.78431374)
+texture = ExtResource("2_bhijv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749828025]
+shape = SubResource("CircleShape2D_7fvwe")

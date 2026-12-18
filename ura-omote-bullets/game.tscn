@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://cd7x7bqc2rde8"]
+
+[ext_resource type="Script" uid="uid://d04qixvr3tyww" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://dk7jhvit3le67" path="res://arts/haikei.png" id="2_e2o6t"]
+[ext_resource type="AudioStream" uid="uid://3dmx4w5qvyqs" path="res://arts/sky encounter.wav" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://dy2fmte5x5pi5" path="res://player.tscn" id="4_fc0e3"]
+[ext_resource type="AudioStream" uid="uid://5xxcswuub8os" path="res://arts/窮余の戦闘.wav" id="4_j5wjh"]
+[ext_resource type="Script" uid="uid://mkgyjrx03uog" path="res://spawner.gd" id="5_7jktm"]
+[ext_resource type="AudioStream" uid="uid://fwrbok523dxy" path="res://arts/hidan.wav" id="5_mfdv2"]
+[ext_resource type="AudioStream" uid="uid://cecqail53gfbt" path="res://arts/gekiha.wav" id="6_iotsf"]
+[ext_resource type="PackedScene" uid="uid://b82sgjvm3evyy" path="res://enemy.tscn" id="6_ryrav"]
+[ext_resource type="PackedScene" uid="uid://dwd4m14hs40mv" path="res://boss.tscn" id="7_eow3j"]
+[ext_resource type="AudioStream" uid="uid://b4h6p4nuepas8" path="res://arts/swap.wav" id="7_lc2xo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fc0e3"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jktm"]
+bg_color = Color(0, 1, 0.39215687, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5wjh"]
+bg_color = Color(0.78431374, 0.39215687, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryrav"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eow3j"]
+bg_color = Color(1, 0.39215687, 0, 1)
+
+[sub_resource type="Animation" id="Animation_e2o6t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_feb5d"]
+resource_name = "fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ryrav"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fc0e3"]
+_data = {
+&"RESET": SubResource("Animation_e2o6t"),
+&"fade_in": SubResource("Animation_feb5d"),
+&"fade_out": SubResource("Animation_ryrav")
+}
+
+[node name="Game" type="Node2D" unique_id=1365530532]
+script = ExtResource("1_80nbo")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=545589501]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_e2o6t")
+centered = false
+
+[node name="BGMPlayer" type="AudioStreamPlayer2D" parent="." unique_id=584809332]
+stream = ExtResource("3_feb5d")
+autoplay = true
+
+[node name="BossBGMPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1688874900]
+stream = ExtResource("4_j5wjh")
+
+[node name="HitSEPlayer" type="AudioStreamPlayer" parent="." unique_id=489012618]
+stream = ExtResource("5_mfdv2")
+
+[node name="ExplosionSEPlayer" type="AudioStreamPlayer" parent="." unique_id=1251191459]
+stream = ExtResource("6_iotsf")
+volume_db = -10.0
+
+[node name="SwapSEPlayer" type="AudioStreamPlayer" parent="." unique_id=1870550805]
+stream = ExtResource("7_lc2xo")
+
+[node name="Player" parent="." unique_id=1646226618 instance=ExtResource("4_fc0e3")]
+position = Vector2(480, 270)
+
+[node name="Spawner" type="Node" parent="." unique_id=1044318011]
+script = ExtResource("5_7jktm")
+enemy_scene = ExtResource("6_ryrav")
+boss_scene = ExtResource("7_eow3j")
+
+[node name="SpawnTimer" type="Timer" parent="Spawner" unique_id=1919579504]
+
+[node name="StageTimer" type="Timer" parent="Spawner" unique_id=391904441]
+one_shot = true
+
+[node name="StopSpawnTimer" type="Timer" parent="Spawner" unique_id=505237109]
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=43149221]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1926334082]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -135.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 43.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "SCORE: 000000"
+
+[node name="t1" type="Label" parent="CanvasLayer" unique_id=815152584]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -90.0
+offset_right = 50.0
+offset_bottom = -10.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "CD
+HP"
+
+[node name="HPBar" type="ProgressBar" parent="CanvasLayer" unique_id=1945952837]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -40.0
+offset_right = 260.0
+offset_bottom = -15.0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_fc0e3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7jktm")
+value = 100.0
+
+[node name="BossHPBar" type="ProgressBar" parent="CanvasLayer" unique_id=1908368702]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 15.0
+offset_right = 150.0
+offset_bottom = 30.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_fc0e3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_j5wjh")
+max_value = 4500.0
+value = 4500.0
+show_percentage = false
+
+[node name="CooldownBar" type="ProgressBar" parent="CanvasLayer" unique_id=1719330793]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -80.0
+offset_right = 160.0
+offset_bottom = -55.0
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_ryrav")
+theme_override_styles/fill = SubResource("StyleBoxFlat_eow3j")
+max_value = 5.0
+
+[node name="FadeOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1718920072]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=970664952]
+libraries/ = SubResource("AnimationLibrary_fc0e3")

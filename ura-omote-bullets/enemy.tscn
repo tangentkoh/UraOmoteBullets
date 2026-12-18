@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b82sgjvm3evyy"]
+
+[ext_resource type="Script" uid="uid://cvp6tv8ia70hx" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="PackedScene" uid="uid://32smgypq26cq" path="res://enemy_bullet.tscn" id="2_iifgy"]
+[ext_resource type="Texture2D" uid="uid://c3f3x1ms17w1l" path="res://arts/e_blue.png" id="3_epg4t"]
+[ext_resource type="Texture2D" uid="uid://dffwwsgnv8ova" path="res://arts/e_red.png" id="4_3yqyl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wujgv"]
+
+[node name="Enemy" type="Area2D" unique_id=1263186691]
+script = ExtResource("1_7k104")
+enemy_bullet_scene = ExtResource("2_iifgy")
+blue_enemy_texture = ExtResource("3_epg4t")
+red_enemy_texture = ExtResource("4_3yqyl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1343083972]
+scale = Vector2(2, 2)
+texture = ExtResource("3_epg4t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=471831470]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_wujgv")
+
+[node name="ShotTimer" type="Timer" parent="." unique_id=283409851]

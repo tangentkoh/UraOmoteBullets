@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dy2fmte5x5pi5"]
+
+[ext_resource type="Script" uid="uid://cfvvhfjsl846m" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://kv7t81ay1tdn" path="res://arts/jiki_blue.png" id="2_hqtel"]
+[ext_resource type="Texture2D" uid="uid://k1jjpmamtho2" path="res://arts/jiki_red.png" id="2_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://dcgyeh3f8psxe" path="res://player_bullet.tscn" id="2_sweqy"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_onrkg"]
+load_path = "res://.godot/imported/atari.png-02431943a3b719a0e0032793aa3328ee.ctex"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
+
+[node name="Player" type="Area2D" unique_id=1646226618]
+script = ExtResource("1_onrkg")
+bullet_scene = ExtResource("2_sweqy")
+blue_texture = ExtResource("2_hqtel")
+red_texture = ExtResource("2_i3pqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=654469939]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_hqtel")
+
+[node name="HitboxVisible" type="Sprite2D" parent="." unique_id=777576579]
+modulate = Color(1, 0.5882353, 1, 1)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("CompressedTexture2D_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1194207088]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_hqtel")
+
+[node name="SwapCooldownTimer" type="Timer" parent="." unique_id=1617746116]
+one_shot = true
+
+[node name="InvincibleTimer" type="Timer" parent="." unique_id=1194712186]
+one_shot = true
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=162871530]
+one_shot = true
+
+[node name="MuzzleLeft" type="Node2D" parent="." unique_id=906961105]
+position = Vector2(-15, -30)
+
+[node name="MuzzleRight" type="Node2D" parent="." unique_id=354906464]
+position = Vector2(15, -30)
+
+[connection signal="timeout" from="InvincibleTimer" to="." method="_on_invincible_timer_timeout"]

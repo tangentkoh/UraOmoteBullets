@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://b6ao8y8ht6fgh"]
+
+[ext_resource type="Script" uid="uid://bcwc3jfpoq7pl" path="res://title.gd" id="1_y7k74"]
+[ext_resource type="Texture2D" uid="uid://eeeofwnwy2r5" path="res://arts/haikei2.png" id="2_kpexm"]
+[ext_resource type="AudioStream" uid="uid://uafu5pngpokq" path="res://arts/title.wav" id="2_oyqm6"]
+
+[sub_resource type="Animation" id="Animation_y7k74"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_oyqm6"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeOverlay:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kpexm"]
+_data = {
+&"RESET": SubResource("Animation_y7k74"),
+&"fade_out": SubResource("Animation_oyqm6")
+}
+
+[node name="TitleScreen" type="Control" unique_id=1892141216]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y7k74")
+
+[node name="BackGround" type="Sprite2D" parent="." unique_id=1893312389]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_kpexm")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=694230477]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_right = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1716263504]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 60
+text = "UraOmote Shooters"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1688767160]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1848246237]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5882353, 1, 0.5882353, 1)
+theme_override_font_sizes/font_size = 48
+text = "START"
+
+[node name="DifficultyButton" type="Button" parent="VBoxContainer" unique_id=1414126397]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.39215687, 1)
+theme_override_font_sizes/font_size = 48
+text = "Level: EASY"
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=952064689]
+modulate = Color(0, 0, 0, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=934097710]
+libraries/ = SubResource("AnimationLibrary_kpexm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1324833568]
+stream = ExtResource("2_oyqm6")
+autoplay = true
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/DifficultyButton" to="." method="_on_difficulty_button_pressed"]
